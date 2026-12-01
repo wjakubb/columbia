@@ -1,0 +1,486 @@
+:root {
+  --ink: #1d382e;
+  --gold: #ffda50;
+  --paper: #fbfaf4;
+  --line: #cdd3c4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.04rem/1.6 "DM Sans", Arial, sans-serif;
+}
+
+.wrap {
+  width: min(1120px, 89%);
+  margin: auto;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid #bc611c;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  background: white;
+  padding: 10px;
+  z-index: 5;
+}
+
+.skip:focus {
+  top: 0;
+}
+
+/* Nagłówek i nawigacja */
+
+.bar,
+.brand,
+nav {
+  display: flex;
+  align-items: center;
+}
+
+.bar {
+  min-height: 70px;
+  justify-content: space-between;
+}
+
+.brand {
+  gap: 12px;
+  font: bold 1.4rem Georgia, serif;
+}
+
+.brand,
+nav a,
+.primary {
+  text-decoration: none;
+}
+
+/* Flaga jest narysowana w CSS. Proporcje pasów to 2:1:1. */
+
+.flag {
+  width: 26px;
+  aspect-ratio: 3 / 2;
+  display: inline-block;
+  background: linear-gradient(
+    to bottom,
+    #ffcd00 0 50%,
+    #003087 50% 75%,
+    #c8102e 75%
+  );
+}
+
+nav {
+  gap: 30px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.quizlink {
+  border: 1px solid var(--ink);
+  padding: 4px 17px;
+  border-radius: 20px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Ekran powitalny z ilustracją doliny Cocora */
+
+.hero {
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 30, 20, 0.75),
+      rgba(10, 30, 20, 0.2) 72%
+    ),
+    url("cocora.webp") center 52% / cover;
+  color: #fff;
+}
+
+.heroInner {
+  position: relative;
+  min-height: clamp(450px, 61vh, 660px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 64px 78px;
+}
+
+.kicker,
+.eyebrow,
+dt {
+  font-weight: bold;
+}
+
+.kicker,
+.eyebrow {
+  font-size: 0.77rem;
+  letter-spacing: 0.18em;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kicker i {
+  width: 34px;
+  height: 2px;
+  background: var(--gold);
+}
+
+h1,
+h2,
+h3,
+dd,
+.primary,
+button {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  line-height: 1.04;
+}
+
+h1 {
+  font-size: clamp(4.4rem, 10vw, 9.3rem);
+  letter-spacing: -0.07em;
+  margin: 0.1em 0;
+}
+
+h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  max-width: 480px;
+  font-size: 1.14rem;
+  margin: 6px 0 25px;
+}
+
+.primary,
+button {
+  background: var(--gold);
+  color: #182d24;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 12px 21px;
+}
+
+.primary:hover,
+button:hover:enabled {
+  filter: brightness(0.93);
+}
+
+.hero small {
+  position: absolute;
+  right: 0;
+  bottom: 15px;
+  text-shadow: 0 1px 5px black;
+}
+
+/* Pasek najważniejszych informacji */
+
+.facts {
+  background: #e8eddc;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dl,
+.phrases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: 21px;
+}
+
+.facts dl div + div {
+  padding-left: 12%;
+  border-left: 1px solid #b8c5ac;
+}
+
+.facts dt {
+  font-size: 0.78rem;
+  color: #48634e;
+}
+
+.facts dd {
+  font: 1.6rem/1.4 Georgia, serif;
+}
+
+.facts small {
+  font-size: 1rem;
+}
+
+/* Sekcje przewodnika */
+
+section[id] {
+  scroll-margin-top: 16px;
+}
+
+.atlas,
+#quiz,
+.language {
+  padding-block: 60px;
+}
+
+.eyebrow {
+  color: #516c4e;
+}
+
+h2 {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  letter-spacing: -0.055em;
+  margin: 10px 0 30px;
+}
+
+.chapters {
+  border-bottom: 1px solid var(--line);
+}
+
+.chapters details {
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  cursor: pointer;
+}
+
+.chapters summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 1.55rem Georgia, serif;
+  padding: 18px 4px;
+  list-style: none;
+}
+
+.chapters summary::-webkit-details-marker {
+  display: none;
+}
+
+.chapters summary::after {
+  content: "+";
+  color: #507054;
+  font: 1.5rem Arial;
+}
+
+.chapters [open] > summary::after {
+  content: "−";
+}
+
+.chapters article {
+  background: #ecf0e2;
+  border-left: 4px solid #91a47b;
+  padding: clamp(20px, 4vw, 48px);
+  margin-bottom: 20px;
+}
+
+.chapters article > * {
+  max-width: 78ch;
+}
+
+.chapters article h3 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  letter-spacing: -0.035em;
+}
+
+.chapters article dd + dt {
+  margin-top: 14px;
+}
+
+blockquote {
+  margin: 20px 0 0;
+  font: italic 1.5rem Georgia;
+}
+
+blockquote span {
+  display: block;
+  font: 1rem/1.6 Arial, sans-serif;
+  margin-top: 5px;
+}
+
+.large {
+  width: 140px;
+  margin-top: 20px;
+}
+
+/* Rozmówki */
+
+.language {
+  background: #183c30;
+  color: #f5f2df;
+}
+
+.language .eyebrow {
+  color: #e1c865;
+}
+
+.phrases {
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.phrases dt {
+  font: italic 1.4rem Georgia;
+  color: #ffdd78;
+}
+
+.phrases dd {
+  margin-top: 7px;
+}
+
+/* Quiz */
+
+#game {
+  border: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 34px);
+  border-radius: 8px;
+}
+
+#game h3 {
+  font-size: 1.65rem;
+  margin: 10px 0 20px;
+}
+
+button {
+  border: 0;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.answers button {
+  background: #eff1e7;
+  border: 1px solid #aeb9a3;
+}
+
+.answers button:disabled {
+  cursor: default;
+  color: var(--ink);
+}
+
+.answers .right {
+  background: #c9e6bb;
+}
+
+.answers .wrong {
+  background: #f7d8c6;
+}
+
+/* Stopka */
+
+footer {
+  background: #e8eddc;
+  padding: 24px 0;
+}
+
+footer summary {
+  margin-top: 10px;
+}
+
+footer p {
+  line-height: 2;
+}
+
+.skip,
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+
+/* Układ na telefonach */
+
+@media (max-width: 680px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .brand {
+    font-size: 1.15rem;
+    gap: 6px;
+  }
+
+  nav {
+    gap: 12px;
+    font-size: 0.88rem;
+  }
+
+  .quizlink {
+    padding: 3px 10px;
+  }
+
+  .heroInner {
+    min-height: 440px;
+  }
+
+  .facts dl,
+  .phrases {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .facts dl div + div {
+    border: 0;
+    padding: 0;
+  }
+
+  .facts dd {
+    font-size: 1.35rem;
+  }
+
+  .atlas,
+  #quiz,
+  .language {
+    padding-block: 42px;
+  }
+
+  .hero small {
+    font-size: 0.75rem;
+  }
+
+  .wrap {
+    width: 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
